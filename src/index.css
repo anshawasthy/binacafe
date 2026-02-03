@@ -1,0 +1,97 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-coffee: #4b2117;
+  --cream: #F5E9DD;
+}
+
+body {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #4b2117 0%, #6b2f22 50%, #30140c 100%);
+  color: var(--cream);
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+}
+
+.app-container {
+  max-width: 72rem; /* approx max-w-6xl */
+  margin-left: auto;
+  margin-right: auto;
+  padding: 1.5rem;
+}
+
+.card {
+  background-color: rgba(245, 233, 221, 0.05);
+  border-radius: 0.75rem;
+  padding: 1rem;
+  box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1), 0 2px 4px -2px rgba(0,0,0,0.1);
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background-color: rgba(245,233,221,0.08);
+  color: rgba(245,233,221,0.95);
+  padding: 0.25rem 0.75rem;
+  border-radius: 9999px;
+  font-size: 0.875rem;
+}
+
+.brand {
+  font-size: 1.25rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.muted {
+  color: rgba(245,233,221,0.8);
+  font-size: 0.875rem;
+}
+
+.icon-btn {
+  background-color: rgba(245,233,221,0.08);
+  padding: 0.5rem 0.75rem;
+  border-radius: 0.375rem;
+  transition: background-color .15s ease;
+}
+.icon-btn:hover { background-color: rgba(245,233,221,0.12); }
+
+/* Make input/select/textarea text dark for better readability */
+input, select, textarea {
+  color: #111 !important;
+  background-color: rgba(245,233,221,0.95) !important;
+  border: 1px solid rgba(0,0,0,0.08);
+  padding: 0.5rem;
+  border-radius: 0.375rem;
+}
+
+input::placeholder, textarea::placeholder {
+  color: rgba(0,0,0,0.45) !important;
+}
+
+/* smaller inputs used inline */
+input[type="number"], input[type="text"], select {
+  min-height: 2rem;
+}
+
+/* make text inside form controls dark for readability */
+input[type="text"],
+input[type="number"],
+input[type="search"],
+input[type="tel"],
+input[type="email"],
+select,
+textarea {
+  color: #121212; /* dark text */
+  background-color: rgba(245,233,221,0.95); /* near-cream */
+  border: 1px solid rgba(0,0,0,0.06);
+  padding: 0.5rem;
+  border-radius: 0.375rem;
+}
+
+/* placeholder a bit muted */
+::placeholder { color: rgba(0,0,0,0.45); }
+
+
