@@ -8,15 +8,25 @@ function ItemForm({ onSave, initial = {}, onCancel }) {
   const [cost, setCost] = useState(initial.cost || '')
   const [qty, setQty] = useState(initial.quantity || '')
   const [type, setType] = useState(initial.type || 'beverage')
+  const [image, setImage] = useState(initial.image || '')
+
+  const onImageChange = (e) => {
+    const file = e.target.files && e.target.files[0]
+    if (!file) return setImage('')
+    const reader = new FileReader()
+    reader.onload = (ev) => setImage(ev.target.result)
+    reader.readAsDataURL(file)
+  }
 
   const submit = (e) => {
     e.preventDefault()
     if (!name || !price) return
-    onSave({ name, price: parseFloat(price), cost: parseFloat(cost || 0), quantity: parseInt(qty || 0), type })
+    onSave({ name, price: parseFloat(price), cost: parseFloat(cost || 0), quantity: parseInt(qty || 0), type, image })
     setName('')
     setPrice('')
     setCost('')
     setQty('')
+    setImage('')
   }
 
   return (
@@ -34,6 +44,12 @@ function ItemForm({ onSave, initial = {}, onCancel }) {
         <input value={price} onChange={(e) => setPrice(e.target.value)} placeholder="Selling price" className="p-2 rounded bg-cream/6" />
         <input value={cost} onChange={(e) => setCost(e.target.value)} placeholder="Cost price" className="p-2 rounded bg-cream/6" />
         <input value={qty} onChange={(e) => setQty(e.target.value)} placeholder="Quantity" className="p-2 rounded bg-cream/6" />
+      </div>
+
+      <div className="mt-2">
+        <label className="muted block">Image</label>
+        <input type="file" accept="image/*" onChange={onImageChange} className="p-2 rounded bg-cream/6 w-full" />
+        {image && <img src={image} alt="preview" className="mt-2 w-32 h-24 object-cover rounded" />}
       </div>
 
       <div className="flex gap-2">
@@ -77,7 +93,11 @@ export default function Inventory({ inventory = [], addItem, updateItem, removeI
         {inventory.map((it) => (
           <div key={it.id} className="card flex items-center justify-between">
             <div className="flex items-center gap-4">
-              <div className="text-3xl">{IconFor(it.type)}</div>
+              {it.image ? (
+                <img src={it.image} alt={it.name} className="w-16 h-16 object-cover rounded" />
+              ) : (
+                <div className="text-3xl">{IconFor(it.type)}</div>
+              )}
               <div>
                 <div className="font-medium">{it.name}</div>
                 <div className="muted">Type: {it.type} · Sold: {it.sold || 0} · Ordered: {it.ordered || 0}</div>

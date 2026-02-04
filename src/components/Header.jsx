@@ -16,7 +16,7 @@ export default function Header({ tab, setTab, counts = {} }) {
           <div className="rounded-full bg-cream/90 text-coffee-800 w-10 h-10 flex items-center justify-center">☕</div>
           <div>
             <div>BinaCafe</div>
-            <div className="muted">Inventory & Billing</div>
+            <div className="muted">JIMS Vasant Kunj</div>
           </div>
         </div>
       </div>

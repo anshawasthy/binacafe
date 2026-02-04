@@ -2,19 +2,20 @@ import React, { useMemo, useState } from 'react'
 
 export default function Billing({ inventory = [], quickList = [], saveOrder }) {
   const [cart, setCart] = useState([])
-  const [selectedId, setSelectedId] = useState('')
-  const [qty, setQty] = useState(1)
+  // per-item quantity map: key -> qty
+  const [qtyMap, setQtyMap] = useState({})
   const [paymentType, setPaymentType] = useState('upi')
   const [cashGiven, setCashGiven] = useState('')
 
   const allItems = useMemo(() => [...inventory, ...quickList], [inventory, quickList])
 
-  const addToCart = (item) => {
+  const addToCart = (item, q = 1) => {
+    const quantity = Number(q || 1)
     const existing = cart.find((c) => c.id === item.id && c.name === item.name)
     if (existing) {
-      setCart((s) => s.map((c) => (c === existing ? { ...c, qty: c.qty + Number(qty) } : c)))
+      setCart((s) => s.map((c) => (c === existing ? { ...c, qty: c.qty + quantity } : c)))
     } else {
-      setCart((s) => [...s, { id: item.id || Date.now().toString(), name: item.name, price: Number(item.price), qty: Number(qty) }])
+      setCart((s) => [...s, { id: item.id || Date.now().toString(), name: item.name, price: Number(item.price), qty: quantity }])
     }
   }
 
@@ -40,20 +41,35 @@ export default function Billing({ inventory = [], quickList = [], saveOrder }) {
       <h2 className="text-xl font-semibold">Billing</h2>
 
       <div className="card">
-        <div className="grid grid-cols-3 gap-2">
-          <select value={selectedId} onChange={(e) => setSelectedId(e.target.value)} className="p-2 rounded bg-cream/6">
-            <option value="">— select item —</option>
-            {allItems.map((it) => (
-              <option key={it.id + it.name} value={it.id + '::' + it.name}>{it.name} — ₹{it.price}</option>
-            ))}
-          </select>
-          <input type="number" min="1" value={qty} onChange={(e) => setQty(e.target.value)} className="p-2 rounded bg-cream/6" />
-          <button onClick={() => {
-            if (!selectedId) return
-            const [id, name] = selectedId.split('::')
-            const item = allItems.find((a) => a.id === id) || { id, name, price: 0 }
-            addToCart(item)
-          }} className="px-4 py-2 bg-cream text-coffee-900 rounded">Add</button>
+        <div className="mb-2 muted">Choose quantity per item below and click Add to add that many units to the cart.</div>
+
+        <div className="grid grid-cols-4 gap-3">
+          {allItems.map((it) => {
+            const key = it.id || it.name
+            return (
+              <div key={key} className="card p-3 flex flex-col items-start gap-2">
+                {it.image ? (
+                  <img src={it.image} alt={it.name} className="w-40 h-28 object-cover rounded" />
+                ) : (
+                  <div className="w-40 h-28 flex items-center justify-center text-2xl">{it.type ? (it.type === 'beverage' ? '🥤' : it.type === 'confectionary' ? '🍰' : '🍽️') : '🍽️'}</div>
+                )}
+                <div className="w-full">
+                  <div className="font-medium">{it.name}</div>
+                  <div className="muted">₹{Number(it.price).toFixed(2)}</div>
+                </div>
+                <div className="w-full flex items-center justify-between gap-2">
+                  <input
+                    type="number"
+                    min="1"
+                    value={qtyMap[key] ?? 1}
+                    onChange={(e) => setQtyMap((s) => ({ ...s, [key]: e.target.value }))}
+                    className="p-1 rounded bg-cream/6 w-24"
+                  />
+                  <button onClick={() => addToCart(it, qtyMap[key] ?? 1)} className="px-3 py-1 bg-cream text-coffee-900 rounded">Add</button>
+                </div>
+              </div>
+            )
+          })}
         </div>
       </div>
 

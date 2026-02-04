@@ -83,18 +83,15 @@ export default function Orders({ orders = [], inventory = [] }) {
                       {it.name} x {qty}
                     </div>
                     <div>
-                      ₹{(selling * qty).toFixed(2)}{" "}
-                      <span className="muted">
-                        (profit ₹{itemProfit.toFixed(2)})
-                      </span>
+                      ₹{(selling * qty).toFixed(2)} <span className="muted">(profit ₹{itemProfit.toFixed(2)})</span>
                     </div>
                   </div>
-                );
+                )
               })}
             </div>
           </div>
         ))}
       </div>
     </div>
-  );
+  )
 }
