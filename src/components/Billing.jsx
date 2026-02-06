@@ -1,4 +1,6 @@
 import React, { useMemo, useState } from 'react'
+import toast from 'react-hot-toast';
+
 
 export default function Billing({ inventory = [], quickList = [], saveOrder }) {
   const [cart, setCart] = useState([])
@@ -33,7 +35,7 @@ export default function Billing({ inventory = [], quickList = [], saveOrder }) {
     saveOrder(order)
     setCart([])
     setCashGiven('')
-    alert('Order saved')
+    toast.success('Order Billed!')
   }
 
   return (

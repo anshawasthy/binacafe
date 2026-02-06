@@ -5,6 +5,7 @@ import Inventory from './components/Inventory'
 import Billing from './components/Billing'
 import Orders from './components/Orders'
 import QuickAdd from './components/QuickAdd'
+import { Toaster } from 'react-hot-toast'
 
 const STORAGE_KEYS = {
   INVENTORY: 'binacafe_inventory_v1',
@@ -69,8 +70,9 @@ function App() {
 
   return (
     <div className="app-container">
+      <Toaster/>
       <Header tab={tab} setTab={setTab} counts={{ inventory: inventory.length, orders: orders.length }} />
-
+      
       <div className="mt-6">
         {tab === 'inventory' && (
           <Inventory inventory={inventory} addItem={addItem} updateItem={updateItem} removeItem={removeItem} />
